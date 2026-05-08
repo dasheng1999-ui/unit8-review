@@ -1,0 +1,1717 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 8 - 英语复习</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --accent: #2c7a4b;
+  --accent-light: #e8f5e9;
+  --danger: #c62828;
+  --danger-light: #ffebee;
+  --success: #2e7d32;
+  --bg: #fafafa;
+  --card: #fff;
+  --text: #212121;
+  --text-secondary: #616161;
+  --border: #e0e0e0;
+  --radius: 12px;
+  --shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0 16px 40px;
+  -webkit-tap-highlight-color: transparent;
+}
+/* Header */
+.header {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--bg);
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.header h1 { font-size: 1.25rem; font-weight: 700; }
+.header-left { display: flex; align-items: center; gap: 10px; }
+.btn-back, .btn-home {
+  background: none; border: none; font-size: 1.4rem; cursor: pointer;
+  padding: 4px 8px; border-radius: 6px; color: var(--text-secondary);
+}
+.btn-back:hover, .btn-home:hover { background: #f0f0f0; }
+/* Feedback buttons */
+.feedback-bar {
+  display: flex; gap: 8px;
+}
+.btn-fb {
+  width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--border);
+  background: var(--card); font-size: 1.2rem; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.15s;
+}
+.btn-fb.active-yes { border-color: var(--success); background: #e8f5e9; }
+.btn-fb.active-no { border-color: var(--danger); background: #ffebee; }
+/* Translation toggle */
+.translation-toggle {
+  display: block; width: 100%; padding: 10px; margin-top: 16px;
+  background: #f5f5f5; border: 1px dashed var(--border); border-radius: 8px;
+  cursor: pointer; font-size: 0.85rem; color: var(--text-secondary);
+  font-family: inherit; text-align: center; transition: all 0.15s;
+}
+.translation-toggle:hover, .translation-toggle:active { background: #eee; }
+.translation-content { margin-top: 12px; }
+.translation-content.hidden { display: none; }
+/* Know / Don't Know buttons */
+.mastery-bar {
+  display: flex; gap: 10px; justify-content: center; margin-bottom: 12px;
+}
+.btn-mastery {
+  flex: 1; max-width: 100px; padding: 10px 16px; border-radius: 8px;
+  border: 2px solid var(--border); font-size: 0.95rem; cursor: pointer;
+  font-family: inherit; font-weight: 600; transition: all 0.15s;
+}
+.btn-know { background: #fff; border-color: var(--success); color: var(--success); }
+.btn-know:hover, .btn-know:active { background: #e8f5e9; }
+.btn-know.active { background: var(--success); color: #fff; }
+.btn-dont-know { background: #fff; border-color: var(--danger); color: var(--danger); }
+.btn-dont-know:hover, .btn-dont-know:active { background: #ffebee; }
+.btn-dont-know.active { background: var(--danger); color: #fff; }
+/* Review button on home */
+.review-section { margin-top: 12px; }
+.btn-review {
+  display: block; width: 100%; padding: 16px 20px;
+  background: var(--danger); color: #fff;
+  border: none; border-radius: var(--radius); font-size: 1rem;
+  cursor: pointer; font-family: inherit; font-weight: 600;
+  box-shadow: var(--shadow); transition: all 0.15s;
+}
+.btn-review:active { opacity: 0.9; }
+.review-badge {
+  display: inline-block; background: rgba(255,255,255,0.3); color: #fff;
+  border-radius: 20px; padding: 2px 10px; margin-left: 6px; font-size: 0.85rem;
+}
+.review-complete {
+  text-align: center; padding: 40px 20px; color: var(--success);
+}
+.review-complete .icon { font-size: 3rem; margin-bottom: 12px; }
+/* Cards */
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin: 12px 0;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+/* Home page */
+.passage-list { margin-top: 12px; }
+.passage-item {
+  display: block; padding: 16px 20px;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); margin-bottom: 10px;
+  cursor: pointer; text-decoration: none; color: var(--text);
+  transition: all 0.15s;
+}
+.passage-item:hover, .passage-item:active { border-color: var(--accent); background: var(--accent-light); }
+.passage-item .pid { font-weight: 700; font-size: 1rem; color: var(--accent); }
+.passage-item .preview { font-size: 0.85rem; color: var(--text-secondary); margin-top: 4px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+/* Step indicator */
+.steps-nav {
+  display: flex; gap: 0; margin: 12px 0; border-radius: var(--radius);
+  overflow: hidden; border: 1px solid var(--border);
+}
+.step-dot {
+  flex: 1; text-align: center; padding: 10px 4px; font-size: 0.7rem;
+  background: var(--card); color: var(--text-secondary); cursor: pointer;
+  border-right: 1px solid var(--border); transition: all 0.15s;
+  user-select: none;
+}
+.step-dot:last-child { border-right: none; }
+.step-dot.active { background: var(--accent); color: #fff; font-weight: 600; }
+.step-dot.done { background: var(--accent-light); color: var(--accent); }
+/* Reading page */
+.reading-text { font-size: 1.05rem; line-height: 1.9; }
+.reading-text .vocab-word {
+  color: var(--accent); font-weight: 600; cursor: pointer;
+  border-bottom: 2px dashed var(--accent); padding: 0 1px;
+  transition: all 0.15s;
+}
+.reading-text .vocab-word:active { background: var(--accent-light); border-radius: 3px; }
+.reading-translation { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); color: var(--text-secondary); font-size: 0.9rem; line-height: 1.8; }
+/* Vocab card */
+.vocab-card { text-align: center; padding: 24px 20px; }
+.vocab-word-lg { font-size: 2rem; font-weight: 700; margin-bottom: 8px; }
+.vocab-phonetic { font-size: 1rem; color: var(--text-secondary); margin-bottom: 16px; }
+.vocab-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 16px; }
+.btn-vocab {
+  padding: 12px 20px; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--card); font-size: 0.95rem; cursor: pointer;
+  transition: all 0.15s; font-family: inherit;
+}
+.btn-vocab:hover, .btn-vocab:active { background: #f5f5f5; }
+.btn-vocab.revealed { background: var(--accent-light); border-color: var(--accent); color: var(--accent); }
+.vocab-reveal {
+  font-size: 0.9rem; color: var(--text-secondary); padding: 12px;
+  background: #f9f9f9; border-radius: 8px; margin-top: 8px;
+  display: none; text-align: left; line-height: 1.7;
+}
+.vocab-reveal.show { display: block; }
+.vocab-reveal .label { font-weight: 600; color: var(--text); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; }
+/* Practice area */
+.practice-area { margin-top: 16px; display: none; }
+.practice-area.show { display: block; }
+.practice-input {
+  width: 100%; padding: 12px; border: 2px solid var(--border);
+  border-radius: 8px; font-size: 1rem; font-family: inherit;
+  margin: 8px 0; transition: border-color 0.15s;
+}
+.practice-input:focus { outline: none; border-color: var(--accent); }
+.practice-input.correct { border-color: var(--success); background: #e8f5e9; }
+.practice-input.wrong { border-color: var(--danger); background: #ffebee; }
+.btn-submit {
+  width: 100%; padding: 14px; background: var(--accent); color: #fff;
+  border: none; border-radius: 8px; font-size: 1rem; cursor: pointer;
+  font-family: inherit; font-weight: 600; margin-top: 8px;
+}
+.btn-submit:active { opacity: 0.9; }
+.answer-reveal { margin-top: 12px; padding: 12px; background: #f9f9f9; border-radius: 8px; display: none; }
+.answer-reveal.show { display: block; }
+.answer-reveal .correct-answer { color: var(--success); font-weight: 600; }
+.answer-reveal .user-answer { color: var(--danger); }
+/* Pattern page */
+.pattern-card { margin-bottom: 16px; }
+.pattern-sentence { font-style: italic; color: var(--accent); padding: 12px; background: var(--accent-light); border-radius: 8px; margin-bottom: 8px; font-size: 0.95rem; }
+.pattern-explanation { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.7; white-space: pre-wrap; }
+.pattern-practice-item { margin: 16px 0; padding: 16px; background: #f9f9f9; border-radius: 8px; }
+.practice-cn { font-weight: 600; margin-bottom: 8px; }
+/* Exercise */
+.exercise-type-badge {
+  display: inline-block; padding: 4px 10px; border-radius: 20px;
+  font-size: 0.75rem; font-weight: 600; margin-bottom: 8px;
+  background: var(--accent-light); color: var(--accent);
+}
+.exercise-question { font-size: 1rem; margin: 8px 0 16px; font-weight: 500; }
+.option-btn {
+  display: block; width: 100%; padding: 14px; margin: 6px 0;
+  border: 2px solid var(--border); border-radius: 8px;
+  background: var(--card); font-size: 0.95rem; cursor: pointer;
+  text-align: left; font-family: inherit;
+  transition: all 0.15s;
+}
+.option-btn:active { background: #f5f5f5; }
+.option-btn.selected { border-color: var(--accent); background: var(--accent-light); }
+.option-btn.correct { border-color: var(--success); background: #e8f5e9; }
+.option-btn.wrong { border-color: var(--danger); background: #ffebee; }
+.option-btn:disabled { pointer-events: none; }
+.fill-input {
+  width: 100%; padding: 12px; border: 2px solid var(--border);
+  border-radius: 8px; font-size: 1rem; font-family: inherit;
+}
+.fill-input:focus { outline: none; border-color: var(--accent); }
+.fill-input.correct { border-color: var(--success); background: #e8f5e9; }
+.fill-input.wrong { border-color: var(--danger); background: #ffebee; }
+.fill-result { margin-top: 8px; font-size: 0.9rem; display: none; }
+.fill-result.show { display: block; }
+/* Progess bar */
+.progress-bar {
+  height: 4px; background: var(--border); border-radius: 2px; margin: 8px 0 16px;
+}
+.progress-fill { height: 100%; background: var(--accent); border-radius: 2px; transition: width 0.3s; }
+.progress-text { font-size: 0.8rem; color: var(--text-secondary); text-align: center; }
+/* Navigation buttons */
+.nav-btns { display: flex; gap: 10px; margin-top: 16px; }
+.btn-nav {
+  flex: 1; padding: 14px; border-radius: 8px; border: none;
+  font-size: 0.95rem; cursor: pointer; font-family: inherit; font-weight: 600;
+}
+.btn-nav.primary { background: var(--accent); color: #fff; }
+.btn-nav.secondary { background: #f0f0f0; color: var(--text); }
+.btn-nav:active { opacity: 0.9; }
+.btn-nav:disabled { opacity: 0.4; pointer-events: none; }
+/* Reading passage card */
+.reading-passage-card { margin: 16px 0; }
+/* Responsive */
+@media (max-width: 400px) {
+  .vocab-word-lg { font-size: 1.6rem; }
+  .step-dot { font-size: 0.65rem; padding: 8px 2px; }
+}
+</style>
+</head>
+<body>
+
+<div id="app"></div>
+
+<script>
+// ============================================================
+// DATA - Embedded from the 4 Excel tables
+// ============================================================
+
+const PASSAGES = [
+  {
+    id: "1B080101",
+    title: "1B080101",
+    en: "A low-carbon lifestyle is supposed to ease global warming, right? Yes, but if it's not done right, your attempts might fall short or even increase your carbon footprint. Read on for some common misconceptions that help explain this irony.",
+    cn: "低碳生活方式本应缓解全球变暖，对吗？没错，但如果方式不对，你的尝试可能会达不到预期效果，甚至反而增加碳足迹。往下读，了解一些常见的误区，它们能解释这种矛盾的现象。"
+  },
+  {
+    id: "1B080102",
+    title: "1B080102",
+    en: "MISCONCEPTION 1: 'Ground all flights and we can stop global warming.' Wrong. When you look at the maths, air travel isn't the worst offender. Overall, aviation generates about 2.5% of global carbon dioxide (CO₂) emissions, so it is not the only culprit for greenhouse effect. Meet methane (CH₄), a greenhouse gas that is a by-product of raising livestock such as cattle and sheep. CH₄ is 21 times more effective than CO₂ at trapping heat in Earth's atmosphere. Therefore, besides flying less, many eco-conscious people are calling for greener diets that substitute animal products with vegetables and other plants.",
+    cn: "停飞所有航班，我们就能阻止全球变暖。这种说法是错误的。从数据来看，航空旅行并非最严重的罪魁祸首。总体而言，航空业产生的二氧化碳（CO₂）排放量约占全球的 2.5%，因此它并非温室效应的唯一元凶。来认识一下甲烷（CH₄），这是一种温室气体，是饲养牛、羊等牲畜时产生的副产品。甲烷在地球大气中捕获热量的效率是二氧化碳的 21 倍。因此，除了减少飞行外，许多具有环保意识的人呼吁采用更环保的饮食，用蔬菜和其他植物替代动物制品。"
+  },
+  {
+    id: "1B080103",
+    title: "1B080103",
+    en: "Buying local produce definitely shrinks your carbon footprint. Locally grown produce isn't always the lower-carbon option. Take out-of-season apples as an example. In some countries, some locally grown apples are stored and kept cold for months, using energy from fossil fuels that emit tons of CO₂ into the atmosphere. In fact, this may exceed the emissions from transporting fresh apples from another country that is thousands of kilometres away. The moral of this apple tale: buy locally grown fruits that are in season.",
+    cn: "购买本地农产品一定能减少你的碳足迹。本地种植的农产品并不总是低碳的选择。以反季节苹果为例。在一些国家，本地种植的苹果会被冷藏储存数月，这需要消耗化石燃料产生的能源，向大气中排放大量二氧化碳。事实上，这一过程的排放量，可能超过从数千公里外的国家运输新鲜苹果所产生的排放量。这个故事的启示：购买本地的当季水果。"
+  },
+  {
+    id: "1B080104",
+    title: "1B080104",
+    en: "As electric vehicles (EVs) run with no exhaust pipe emissions, they seem clean and carbon-free. However, sourcing the rare materials needed for EV batteries is quite energy intensive. Furthermore, greenhouse gases are produced when the vehicle is manufactured and when electricity is generated to power the car. In reality, the least polluting and most impactful low-carbon choice is living car-free.",
+    cn: "由于电动汽车（EV）行驶时没有尾气排放，它们看起来清洁又零碳。然而，为电动汽车电池采购所需的稀有材料，是一项非常耗能的过程。此外，在汽车制造过程中，以及发电为汽车供电时，都会产生温室气体。实际上，污染最少、效果最显著的低碳选择是无车生活。"
+  },
+  {
+    id: "1B080105",
+    title: "1B080105",
+    en: "SO WE'RE BACK TO SQUARE ONE, AREN'T WE? As these examples show, there is a gap between what people believe to be a sustainable lifestyle and the reality. As responsible citizens, we need to rethink our needs and wants. This way, we can consume less and reduce our eco-impact – for real.",
+    cn: "所以我们又回到原点了，不是吗？正如这些例子所表明的，人们所认为的可持续生活方式，与现实之间存在差距。作为有责任感的公民，我们需要重新审视自己的需求和欲望。只有这样，我们才能真正减少消费、降低对生态的影响 —— 实打实的改变。"
+  }
+];
+
+const VOCABULARY = {
+  "1B080101": [
+    { word: "ease", phonetic: "/iːz/", pos: "v.", chinese: "缓解、减轻", example: "Regular exercise can ease stress.", exampleCn: "规律的锻炼可以缓解压力。" },
+    { word: "fall short", phonetic: "", pos: "v.", chinese: "未达到预期、落空", example: "The plan fell short because of bad weather.", exampleCn: "由于天气恶劣，计划未能达到预期。" },
+    { word: "be supposed to", phonetic: "", pos: "v.", chinese: "本应、应该（表示\"按道理应该\"）", example: "We are supposed to finish the project on time.", exampleCn: "我们应该按时完成这个项目。" },
+    { word: "increase", phonetic: "/ɪnˈkriːs/", pos: "v.", chinese: "增加、提高", example: "Using more plastic bags will increase your carbon footprint.", exampleCn: "使用更多塑料袋会增加你的碳足迹。" },
+    { word: "low-carbon lifestyle", phonetic: "/ləʊ ˈkɑːbən/", pos: "n.", chinese: "低碳生活方式", example: "A low-carbon lifestyle helps protect the environment.", exampleCn: "低碳生活方式有助于保护环境。" },
+    { word: "global warming", phonetic: "/ˈɡləʊbl/", pos: "n.", chinese: "全球变暖", example: "We need to take action against global warming.", exampleCn: "我们需要采取行动应对全球变暖。" },
+    { word: "attempts", phonetic: "/əˈtempts/", pos: "n.", chinese: "尝试、努力", example: "His attempts to save energy were successful.", exampleCn: "他节约能源的尝试成功了。" },
+    { word: "carbon footprint", phonetic: "", pos: "n.", chinese: "碳足迹（个人/活动产生的温室气体排放量）", example: "Eating less meat can reduce your carbon footprint.", exampleCn: "少吃肉可以减少你的碳足迹。" },
+    { word: "misconceptions", phonetic: "/ˌmɪskənˈsepʃnz/", pos: "n.", chinese: "误解、误区（mis-前缀表\"错误\"）", example: "There are many misconceptions about recycling.", exampleCn: "关于回收利用存在许多误区。" },
+    { word: "irony", phonetic: "/ˈaɪrəni/", pos: "n.", chinese: "讽刺、矛盾现象", example: "The irony is that the \"green\" product is actually harmful.", exampleCn: "讽刺的是，这个\"绿色\"产品实际上是有害的。" },
+    { word: "low-carbon", phonetic: "/ləʊ ˈkɑːbən/", pos: "adj.", chinese: "低碳的", example: "We should choose low-carbon transport like bikes.", exampleCn: "我们应该选择像自行车这样的低碳交通工具。" },
+    { word: "global", phonetic: "/ˈɡləʊbl/", pos: "adj.", chinese: "全球的、世界性的", example: "Global cooperation is needed to solve the problem.", exampleCn: "解决这个问题需要全球合作。" },
+    { word: "common", phonetic: "/ˈkɒmən/", pos: "adj.", chinese: "常见的、普遍的", example: "This is a common mistake among students.", exampleCn: "这是学生中常见的一个错误。" }
+  ],
+  "1B080102": [
+    { word: "ground flights", phonetic: "", pos: "v.", chinese: "停飞航班、使停飞", example: "Bad weather forced the airport to ground all flights.", exampleCn: "恶劣天气迫使机场停飞所有航班。" },
+    { word: "look at the maths", phonetic: "", pos: "v.", chinese: "看数据、算笔账", example: "When you look at the maths, the plan is not as good as it sounds.", exampleCn: "算笔账就会发现，这个计划并没有听起来那么好。" },
+    { word: "generate", phonetic: "/ˈdʒenəreɪt/", pos: "v.", chinese: "产生、生成", example: "Factories generate a lot of pollution every year.", exampleCn: "工厂每年产生大量污染。" },
+    { word: "trap heat", phonetic: "/træp/", pos: "v.", chinese: "捕获热量", example: "Greenhouse gases trap heat in the atmosphere.", exampleCn: "温室气体在大气中捕获热量。" },
+    { word: "call for", phonetic: "", pos: "v.", chinese: "呼吁、提倡", example: "Many people are calling for better environmental laws.", exampleCn: "许多人呼吁制定更好的环保法律。" },
+    { word: "substitute A with B", phonetic: "/ˈsʌbstɪtjuːt/", pos: "v.", chinese: "用 B 替代 A", example: "You can substitute butter with oil in this recipe.", exampleCn: "在这个食谱中你可以用油替代黄油。" },
+    { word: "misconception", phonetic: "/ˌmɪskənˈsepʃn/", pos: "n.", chinese: "误解、误区", example: "This common misconception leads to wrong choices.", exampleCn: "这个常见的误区导致了错误的选择。" },
+    { word: "air travel", phonetic: "", pos: "n.", chinese: "航空旅行、坐飞机出行", example: "Air travel is a major source of greenhouse gases.", exampleCn: "航空旅行是温室气体的主要来源之一。" },
+    { word: "offender", phonetic: "/əˈfendə(r)/", pos: "n.", chinese: "罪魁祸首、造成问题的事物", example: "Plastic waste is one of the worst offenders of ocean pollution.", exampleCn: "塑料垃圾是海洋污染最严重的罪魁祸首之一。" },
+    { word: "aviation", phonetic: "/ˌeɪviˈeɪʃn/", pos: "n.", chinese: "航空业、飞行行业", example: "Aviation contributes to global carbon emissions.", exampleCn: "航空业加剧了全球碳排放。" },
+    { word: "carbon dioxide (CO₂)", phonetic: "/ˈkɑːbən daɪˈɒksaɪd/", pos: "n.", chinese: "二氧化碳", example: "Carbon dioxide is the main greenhouse gas.", exampleCn: "二氧化碳是主要的温室气体。" },
+    { word: "emission", phonetic: "/ɪˈmɪʃnz/", pos: "n.", chinese: "排放物、排放量", example: "The car company promised to reduce emissions.", exampleCn: "这家汽车公司承诺减少排放量。" },
+    { word: "culprit", phonetic: "/ˈkʌlprɪt/", pos: "n.", chinese: "元凶、罪魁祸首", example: "The real culprit of the problem is not obvious.", exampleCn: "问题的真正元凶并不明显。" },
+    { word: "greenhouse effect", phonetic: "/ˈɡriːnhaʊs ɪˈfekt/", pos: "n.", chinese: "温室效应（环保核心术语）", example: "The greenhouse effect keeps Earth warm enough for life.", exampleCn: "温室效应使地球保持足够温暖以维持生命。" },
+    { word: "methane (CH₄)", phonetic: "/ˈmiːθeɪn/", pos: "n.", chinese: "甲烷（温室气体之一）", example: "Methane is more powerful than CO₂ at trapping heat.", exampleCn: "甲烷在捕获热量方面比二氧化碳更强大。" },
+    { word: "by-product", phonetic: "", pos: "n.", chinese: "副产品", example: "Waste water is a by-product of factory production.", exampleCn: "废水是工厂生产的副产品。" },
+    { word: "livestock", phonetic: "/ˈlaɪvstɒk/", pos: "n.", chinese: "牲畜、家畜（总称）", example: "The farm raises livestock like cows and sheep.", exampleCn: "这个农场饲养牛和羊等牲畜。" },
+    { word: "atmosphere", phonetic: "/ˈætməsfɪə(r)/", pos: "n.", chinese: "大气、大气层", example: "The atmosphere protects us from harmful sun rays.", exampleCn: "大气层保护我们免受有害太阳光线的伤害。" },
+    { word: "eco-conscious", phonetic: "/ˈiːkəʊ kɒnʃəs/", pos: "adj.", chinese: "有环保意识的", example: "Eco-conscious people choose to buy reusable products.", exampleCn: "有环保意识的人选择购买可重复使用的产品。" },
+    { word: "greener diets", phonetic: "/ˈɡriːnə ˈdaɪəts/", pos: "n.", chinese: "更环保的饮食", example: "Greener diets help reduce your carbon footprint.", exampleCn: "更环保的饮食有助于减少你的碳足迹。" },
+    { word: "animal products", phonetic: "/ˈænɪml ˈprɒdʌkts/", pos: "n.", chinese: "动物制品", example: "Many people are reducing their use of animal products.", exampleCn: "许多人正在减少动物制品的使用。" },
+    { word: "overall", phonetic: "", pos: "adv.", chinese: "总体而言、总的来说", example: "Overall, the plan works well.", exampleCn: "总体而言，这个计划效果不错。" },
+    { word: "effective", phonetic: "/ɪˈfektɪv/", pos: "adj.", chinese: "有效的、有作用的", example: "Methane is more effective at trapping heat.", exampleCn: "甲烷在捕获热量方面更有效。" }
+  ],
+  "1B080103": [
+    { word: "shrink", phonetic: "/ʃrɪŋk/", pos: "v.", chinese: "缩小、减少", example: "Using public transport helps shrink your carbon footprint.", exampleCn: "使用公共交通有助于减少你的碳足迹。" },
+    { word: "take…as an example", phonetic: "", pos: "v.", chinese: "以……为例", example: "Let's take the food waste problem as an example.", exampleCn: "让我们以食物浪费问题为例。" },
+    { word: "keep cold", phonetic: "", pos: "v.", chinese: "冷藏、保持低温", example: "The meat is kept cold in the fridge.", exampleCn: "肉在冰箱里冷藏保存。" },
+    { word: "emit CO₂", phonetic: "/ɪˈmɪt/", pos: "v.", chinese: "排放二氧化碳", example: "Factories emit large amounts of CO₂ every year.", exampleCn: "工厂每年排放大量二氧化碳。" },
+    { word: "exceed", phonetic: "/ɪkˈsiːd/", pos: "v.", chinese: "超过、超出", example: "The cost exceeded our budget.", exampleCn: "成本超出了我们的预算。" },
+    { word: "transport", phonetic: "", pos: "v.", chinese: "运输、运送", example: "The goods are transported by truck.", exampleCn: "货物由卡车运输。" },
+    { word: "local produce", phonetic: "", pos: "n.", chinese: "本地农产品", example: "The market sells fresh local produce every day.", exampleCn: "市场每天出售新鲜的本地农产品。" },
+    { word: "locally grown produce", phonetic: "", pos: "n.", chinese: "本地种植的农产品", example: "Locally grown produce is often fresher.", exampleCn: "本地种植的农产品通常更新鲜。" },
+    { word: "out-of-season apples", phonetic: "", pos: "n.", chinese: "反季节苹果", example: "Out-of-season fruits often need more energy to store.", exampleCn: "反季节水果通常需要更多能源来储存。" },
+    { word: "fossil fuels", phonetic: "/ˈfɒsl fjuːəl/", pos: "n.", chinese: "化石燃料", example: "Burning fossil fuels causes air pollution.", exampleCn: "燃烧化石燃料会导致空气污染。" },
+    { word: "emissions", phonetic: "", pos: "n.", chinese: "排放量", example: "Car emissions are a major cause of smog.", exampleCn: "汽车排放是雾霾的主要原因。" },
+    { word: "the moral of this tale", phonetic: "", pos: "n.", chinese: "这个故事的启示/寓意", example: "The moral of the story is to think before you act.", exampleCn: "这个故事的寓意是三思而后行。" },
+    { word: "fruits that are in season", phonetic: "", pos: "n.", chinese: "当季水果", example: "Eating fruits that are in season is healthier.", exampleCn: "吃当季水果更健康。" },
+    { word: "definitely", phonetic: "", pos: "adv.", chinese: "一定、肯定", example: "This plan will definitely help reduce waste.", exampleCn: "这个计划肯定有助于减少浪费。" },
+    { word: "in season", phonetic: "", pos: "adj.", chinese: "当季的", example: "Strawberries are in season in summer.", exampleCn: "草莓在夏天正当季。" }
+  ],
+  "1B080104": [
+    { word: "run with", phonetic: "", pos: "v.", chinese: "以……方式运行、靠……驱动", example: "The machine runs with solar power.", exampleCn: "这台机器靠太阳能运行。" },
+    { word: "source", phonetic: "/sɔːs/", pos: "v.", chinese: "采购；获取（资源）", example: "The company sources materials from local suppliers.", exampleCn: "这家公司从本地供应商采购材料。" },
+    { word: "manufacture", phonetic: "/ˌmænjuˈfæktʃə(r)/", pos: "v.", chinese: "制造、生产", example: "The factory manufactures 100 cars a day.", exampleCn: "这家工厂每天生产100辆汽车。" },
+    { word: "power the car", phonetic: "", pos: "v.", chinese: "为汽车提供动力", example: "The battery powers the car for 500 km.", exampleCn: "电池为汽车提供500公里的续航动力。" },
+    { word: "live car-free", phonetic: "", pos: "v.", chinese: "过无车生活", example: "Many city people choose to live car-free.", exampleCn: "许多城市居民选择过无车生活。" },
+    { word: "electric vehicles (EVs)", phonetic: "/ɪˈlektrɪk ˈviːɪklz/", pos: "n.", chinese: "电动汽车", example: "EVs are becoming more popular in cities.", exampleCn: "电动汽车在城市中越来越受欢迎。" },
+    { word: "exhaust pipe emissions", phonetic: "/ɪɡˈzɔːst paɪp/", pos: "n.", chinese: "尾气排放", example: "Old cars produce high exhaust pipe emissions.", exampleCn: "老旧汽车产生大量尾气排放。" },
+    { word: "rare materials", phonetic: "/reə(r)/", pos: "n.", chinese: "稀有材料", example: "Lithium is a rare material used in EV batteries.", exampleCn: "锂是用于电动汽车电池的稀有材料。" },
+    { word: "EV batteries", phonetic: "/ˈbætəriz/", pos: "n.", chinese: "电动汽车电池", example: "EV batteries are large and heavy.", exampleCn: "电动汽车电池又大又重。" },
+    { word: "greenhouse gases", phonetic: "/ˈɡriːnhaʊs ˈɡæsɪz/", pos: "n.", chinese: "温室气体", example: "CO₂ and methane are common greenhouse gases.", exampleCn: "二氧化碳和甲烷是常见的温室气体。" },
+    { word: "carbon-free", phonetic: "/ˈkɑːbən friː/", pos: "adj.", chinese: "零碳的、无碳排放的", example: "Solar power is often seen as a carbon-free energy source.", exampleCn: "太阳能通常被视为零碳能源。" },
+    { word: "energy intensive", phonetic: "", pos: "adj.", chinese: "高耗能的、能源密集型的", example: "Making cement is an energy intensive process.", exampleCn: "制造水泥是一个高耗能的过程。" },
+    { word: "least polluting", phonetic: "/liːst pəˈluːtɪŋ/", pos: "adj.", chinese: "污染最少的", example: "Walking is the least polluting way to travel.", exampleCn: "步行是污染最少的出行方式。" },
+    { word: "impactful", phonetic: "/ˈɪmpæktfəl/", pos: "adj.", chinese: "有影响力的、效果显著的", example: "The new policy has an impactful effect on reducing waste.", exampleCn: "新政策对减少浪费产生了显著效果。" }
+  ],
+  "1B080105": [
+    { word: "back to square one", phonetic: "", pos: "v.", chinese: "回到原点、从头再来（习语）", example: "We tried many plans, but we're back to square one.", exampleCn: "我们尝试了很多计划，但又回到了原点。" },
+    { word: "show", phonetic: "", pos: "v.", chinese: "表明、证明", example: "The data shows that the plan works.", exampleCn: "数据表明这个计划是有效的。" },
+    { word: "rethink", phonetic: "", pos: "v.", chinese: "重新思考、反思", example: "We need to rethink our habits to protect the planet.", exampleCn: "我们需要反思自己的习惯来保护地球。" },
+    { word: "consume less", phonetic: "", pos: "v.", chinese: "减少消费", example: "Consuming less is the simplest way to reduce waste.", exampleCn: "减少消费是减少浪费最简单的方式。" },
+    { word: "reduce our eco-impact", phonetic: "", pos: "v.", chinese: "降低我们的生态影响", example: "Small changes can help reduce our eco-impact.", exampleCn: "小改变可以帮助降低我们的生态影响。" },
+    { word: "gap", phonetic: "/ɡæp/", pos: "n.", chinese: "差距、鸿沟", example: "There is a gap between what we say and what we do.", exampleCn: "我们说的和做的之间存在差距。" },
+    { word: "sustainable lifestyle", phonetic: "/səˈsteɪnəbl ˈlaɪfstaɪl/", pos: "n.", chinese: "可持续的生活方式", example: "A sustainable lifestyle helps protect the environment.", exampleCn: "可持续的生活方式有助于保护环境。" },
+    { word: "reality", phonetic: "/riˈæləti/", pos: "n.", chinese: "现实、实际情况", example: "We need to face the reality of climate change.", exampleCn: "我们需要面对气候变化的现实。" },
+    { word: "needs and wants", phonetic: "", pos: "n.", chinese: "需求和欲望（needs是必需品，wants是想要的东西）", example: "We should separate our needs and wants.", exampleCn: "我们应该区分需求和欲望。" },
+    { word: "eco-impact", phonetic: "", pos: "n.", chinese: "生态影响", example: "Every purchase has an eco-impact.", exampleCn: "每一次购买都有生态影响。" },
+    { word: "sustainable", phonetic: "", pos: "adj.", chinese: "可持续的、不破坏环境的", example: "We need to use sustainable materials in daily life.", exampleCn: "我们需要在日常生活中使用可持续的材料。" },
+    { word: "responsible", phonetic: "", pos: "adj.", chinese: "有责任感的、尽责的", example: "He is a responsible citizen who recycles waste.", exampleCn: "他是一位有责任感、会回收废物的公民。" },
+    { word: "for real", phonetic: "", pos: "adv.", chinese: "真正地、实打实的", example: "We need to make changes for real, not just talk.", exampleCn: "我们需要真正做出改变，而不只是说说而已。" }
+  ]
+};
+
+const PATTERNS = {
+  "1B080101": [
+    {
+      sentence: "A low-carbon lifestyle is supposed to ease global warming, right?",
+      explanation: "is supposed to: 不仅表达\"应该\"，还隐含了\"理论上应当如此\"的意思。\nright?: 增加互动感，引导对方思考或确认。",
+      practices: [
+        { cn: "使用公共交通本应减少污染，对吧？", en: "Using public transport is supposed to reduce pollution, right?" },
+        { cn: "校服应该是要促进学生之间的平等，对吧？", en: "School uniforms are supposed to promote equality among students, right?" }
+      ]
+    },
+    {
+      sentence: "Yes, but if it's not done right, your attempts might fall short or even increase your carbon footprint.",
+      explanation: "or even increase...: 递进关系，不仅没做好，反而起到了反作用。",
+      practices: [
+        { cn: "是的，但如果方法不对，花更多时间学习可能不会提高成绩，甚至会让你压力更大。", en: "Yes, but if it's not done right, spending more time studying might not improve your grades or even make you feel more stressed." },
+        { cn: "是的，但如果使用不当，使用AI工具可能帮不到你的学习，甚至会让你停止独立思考。", en: "Yes, but if it's not done right, using AI tools might not help your learning or even stop you from thinking for yourself." },
+        { cn: "没错，但如果方式不对，你节水的尝试可能会落空，甚至浪费更多水。", en: "Yes, but if it's not done right, your attempts to save water might fall short or even waste more water." }
+      ]
+    }
+  ],
+  "1B080102": [
+    {
+      sentence: "When you look at the maths, air travel isn't the worst offender.",
+      explanation: "\"When you look at the maths, [Something] isn't the [worst/only] [problem/offender].\"",
+      practices: [
+        { cn: "大家觉得快餐不好，但如果你看数据，它并不是唯一让你变胖的原因。", en: "When you look at the maths, online gaming isn't the only reason for poor grades." },
+        { cn: "这种说法是错误的。从数据来看，塑料袋并非污染的最主要元凶。", en: "Wrong. When you look at the maths, plastic bags aren't the worst offender of pollution." }
+      ]
+    },
+    {
+      sentence: "CH₄ is 21 times more effective than CO₂ at trapping heat in Earth's atmosphere.",
+      explanation: "\"[A] is [Number] times more effective than [B] at [Doing something].\"",
+      practices: [
+        { cn: "视频广告在吸引客户方面比海报有效10倍。", en: "Video ads are ten times more effective than posters at attracting customers." }
+      ]
+    },
+    {
+      sentence: "Therefore, besides flying less, many eco-conscious people are calling for greener diets that substitute animal products with vegetables and other plants.",
+      explanation: "Besides [Doing A], many people are calling for [Action B].",
+      practices: [
+        { cn: "除了节约用水，许多学生还在呼吁建设无塑料校园。", en: "Besides saving water, many students are calling for a plastic-free campus." },
+        { cn: "因此，除了使用可重复使用的袋子外，许多有环保意识的人呼吁减少产品包装。", en: "Therefore, besides using reusable bags, many eco-conscious people are calling for less packaging on products." }
+      ]
+    }
+  ],
+  "1B080103": [
+    {
+      sentence: "Take out-of-season apples as an example.",
+      explanation: "\"Take [Something] as an example.\"",
+      practices: [
+        { cn: "以新图书馆为例，它为我们的学习提供了一个安静得多的环境。", en: "Take the new library as an example; it provides a much quieter environment for us to study." },
+        { cn: "以电动汽车为例。它们很环保，但它们的电池可能很难回收。", en: "Take electric cars as an example. They are clean, but their batteries can be hard to recycle." },
+        { cn: "以网购为例。它很方便，但会导致过多的包装浪费。", en: "Take online shopping as an example. It is convenient, but it can lead to too much waste from packaging." }
+      ]
+    },
+    {
+      sentence: "Locally grown produce isn't always the lower-carbon option.",
+      explanation: "\"[Something] isn't always the [Comparative Adj.] option.\"\n用于表达\"某事并不总是最好的/最便宜的/最合适的\"，体现思维的严谨性。",
+      practices: [
+        { cn: "熬夜学习并不总是最聪明的选择。", en: "Staying up late to study isn't always the smartest option." },
+        { cn: "如果你只是用电脑处理文档，买最贵的电脑并不总是一个更好的选择。", en: "Buying the most expensive laptop isn't always the better option if you only use it for word processing." },
+        { cn: "快餐并不总是不健康的选择。", en: "Fast food isn't always the unhealthy option." },
+        { cn: "人们认为买本地货总是更好，但情况并不总是这样。", en: "People think buying local is always better, but it's not always the case." }
+      ]
+    },
+    {
+      sentence: "The moral of this apple tale: buy locally grown fruits that are in season.",
+      explanation: "\"The moral of this [Story/Tale] is: [Command/Suggestion].\"\n用\"apple tale\"（苹果故事），非常生动。可以模仿这个结构给段落结尾。",
+      practices: [
+        { cn: "这次经历给我们的启示是：交作业前一定要仔细检查。", en: "The moral of this experience is: always double-check your work before handing it in." }
+      ]
+    }
+  ],
+  "1B080104": [
+    {
+      sentence: "Sourcing the rare materials needed for EV batteries is quite energy intensive.",
+      explanation: "\"needed for EV batteries\" 是过去分词短语，修饰\"materials\"。\n结构：[Doing A] + [needed for B] + [is...]",
+      practices: [
+        { cn: "寻找我的项目所需的信息是非常耗时的。", en: "Finding the information needed for my project is very time-consuming." },
+        { cn: "练习考试所需的技能压力相当大。", en: "Practising the skills needed for the exam is quite stressful." },
+        { cn: "准备减肥所需的健康食物通常很困难。", en: "Preparing the healthy food needed for a diet is often difficult." }
+      ]
+    },
+    {
+      sentence: "As electric vehicles (EVs) run with no exhaust pipe emissions, they seem clean and carbon-free. However, sourcing the rare materials needed for EV batteries is quite energy intensive.",
+      explanation: "As [表面现象], they seem [正面评价]. However, [隐藏问题].\n适用于揭露某个事物的负面影响。先扬后抑，辩证分析事物。",
+      practices: [
+        { cn: "虽然社交媒体看起来很有趣，但花太多时间在上面实际上对健康有害。", en: "As social media seems fun, spending too much time on it is actually harmful to our health." },
+        { cn: "由于可重复使用的塑料袋可以多次使用，它们看起来很环保。然而，生产它们消耗的能源比一次性塑料袋更多。", en: "As reusable plastic bags can be used many times, they seem eco-friendly. However, making them uses more energy than single-use bags." },
+        { cn: "由于智能手机让我们可以随时随地工作，它们看起来很方便。然而，生产它们会使用稀有金属并造成污染。", en: "As smart phones let us work anywhere, they seem convenient. However, making them uses rare metals and causes pollution." },
+        { cn: "由于快餐节省了做饭时间，它看起来很实用。然而，吃太多快餐对健康有害。", en: "As fast food saves cooking time, it seems practical. However, eating too much fast food is bad for health." }
+      ]
+    },
+    {
+      sentence: "Furthermore, greenhouse gases are produced when the vehicle is manufactured and when electricity is generated to power the car.",
+      explanation: "Furthermore, [过程1] and [过程2] also cause [问题].\n想要为一个问题增加更多理由时使用，补充说明更多弊端。",
+      practices: [
+        { cn: "此外，当我们点外卖和买瓶装水时，会产生更多的塑料垃圾。", en: "Furthermore, more plastic waste is created when we order takeaway and when we buy bottled water." },
+        { cn: "此外，在瓶子生产和丢弃的过程中，都会产生塑料垃圾。", en: "Furthermore, plastic waste is produced when the bottle is made and when it is thrown away." }
+      ]
+    },
+    {
+      sentence: "In reality, the least polluting and most impactful low-carbon choice is living car-free.",
+      explanation: "In reality, the least [Negative Adj.] and most [Positive Adj.] choice is [Action].\n在文章最后一段给出最终建议时使用。",
+      practices: [
+        { cn: "事实上，最省钱且最有用的选择是从图书馆借书。", en: "In reality, the least expensive and most useful choice is to borrow books from the library." },
+        { cn: "实际上，最便宜也最有效的节水方法就是在家少用水。", en: "In reality, the cheapest and most effective way to save water is to use less water at home." }
+      ]
+    }
+  ],
+  "1B080105": [
+    {
+      sentence: "As these examples show, there is a gap between what people believe to be a sustainable lifestyle and the reality.",
+      explanation: "As [身份/角色], we need to rethink [我们的行为/观念].\n明确身份，提出反思/改变的呼吁。",
+      practices: [
+        { cn: "作为学生，我们需要重新思考自己如何使用纸张和其他学习用品。", en: "As students, we need to rethink how we use paper and other school supplies." },
+        { cn: "学生的预期成绩与实际考试结果之间往往存在差距。", en: "There is often a gap between what students expect to get and their actual exam results." },
+        { cn: "正如这些例子所表明的，学生所认为的\"轻松学习\"与实际需要付出的努力之间存在差距。", en: "There is a gap between what students think is \"easy learning\" and the real effort needed." },
+        { cn: "正如这些例子所表明的，人们在媒体上看到的内容与现实情况之间存在差距。", en: "There is a gap between what people see in the media and the real situation." }
+      ]
+    },
+    {
+      sentence: "This way, we can consume less and reduce our eco-impact – for real.",
+      explanation: "This way, we can [具体行动] and [积极效果] – for real.\n给出解决方案，并用\"for real\"强调\"真正实现\"。",
+      practices: [
+        { cn: "这样，我们就能节约用水、保护环境 —— 真正做到。", en: "This way, we can use less water and protect the environment – for real." }
+      ]
+    }
+  ]
+};
+
+const EXERCISES = {
+  "1B080101": {
+    matching: [
+      { q: "be supposed to", opts: ["必须", "本应该", "喜欢"], ans: 1 },
+      { q: "ease", opts: ["加剧", "缓解、减轻", "改变"], ans: 1 },
+      { q: "fall short", opts: ["达到目标", "未达到预期、落空", "掉落"], ans: 1 },
+      { q: "carbon footprint", opts: ["碳足迹", "脚印", "碳排放"], ans: 0 },
+      { q: "misconception", opts: ["事实", "误解、误区", "道理"], ans: 1 },
+      { q: "irony", opts: ["巧合", "矛盾讽刺现象", "幸运"], ans: 1 }
+    ],
+    synonym: [
+      { q: "A low-carbon lifestyle is supposed to ease global warming", opts: ["should", "wants", "plans"], ans: 0, keyword: "be supposed to" },
+      { q: "We try many ways to ease air pollution.", opts: ["make…worse", "reduce", "accept"], ans: 1, keyword: "ease" },
+      { q: "Their plans to protect the environment fell short", opts: ["succeeded", "failed to achieve goals", "changed"], ans: 1, keyword: "fall short" },
+      { q: "There are many common mistakes in daily green habits.", opts: ["unusual", "usual", "special"], ans: 1, keyword: "common" }
+    ],
+    fill: [
+      { q: "We are __________ to save energy every day.", words: ["suppose", "ease", "short", "increase", "misconceive", "iron"], ans: "suppose" },
+      { q: "Green actions can __________ global warming.", words: ["suppose", "ease", "short", "increase", "misconceive", "iron"], ans: "ease" },
+      { q: "Wrong green ways make our efforts fall __________.", words: ["suppose", "ease", "short", "increase", "misconceive", "iron"], ans: "short" },
+      { q: "More waste will __________ our carbon footprint.", words: ["suppose", "ease", "short", "increase", "misconceive", "iron"], ans: "increase" },
+      { q: "Many __________ influence people's ideas about low-carbon life.", words: ["suppose", "ease", "short", "increase", "misconceive", "iron"], ans: "misconceive" },
+      { q: "It is an __________ thing that bad green habits make pollution worse.", words: ["suppose", "ease", "short", "increase", "misconceive", "iron"], ans: "iron" }
+    ]
+  },
+  "1B080102": {
+    matching: [
+      { q: "misconception", opts: ["正确观点", "误解、误区", "科学事实"], ans: 1 },
+      { q: "ground (flights)", opts: ["使停飞", "让飞机起飞", "修理飞机"], ans: 0 },
+      { q: "worst offender", opts: ["最无辜的一方", "最严重的问题来源/罪魁祸首", "最好的解决办法"], ans: 1 },
+      { q: "aviation", opts: ["航空业", "农业", "工业"], ans: 0 },
+      { q: "carbon dioxide emissions", opts: ["氧气排放量", "二氧化碳排放量", "水污染"], ans: 1 },
+      { q: "culprit", opts: ["问题的元凶", "问题的解决者", "无关人员"], ans: 0 },
+      { q: "greenhouse effect", opts: ["温室效应", "酸雨效应", "光污染"], ans: 0 },
+      { q: "methane", opts: ["二氧化碳", "甲烷", "氧气"], ans: 1 },
+      { q: "by-product", opts: ["主要产品", "副产品", "原材料"], ans: 1 },
+      { q: "livestock", opts: ["野生动物", "家畜、牲畜", "宠物"], ans: 1 },
+      { q: "trap heat", opts: ["释放热量", "捕获热量", "储存热量"], ans: 1 },
+      { q: "eco-conscious", opts: ["有环保意识的", "自私的", "粗心的"], ans: 0 },
+      { q: "substitute A with B", opts: ["用 A 替代 B", "用 B 替代 A", "把 A 和 B 混合"], ans: 1 }
+    ],
+    synonym: [
+      { q: "Air travel isn't the worst offender.", opts: ["most serious", "least important", "most popular"], ans: 0, keyword: "worst" },
+      { q: "Aviation generates about 2.5% of global CO₂ emissions.", opts: ["produces", "reduces", "stops"], ans: 0, keyword: "generate" },
+      { q: "CH₄ is more effective than CO₂ at trapping heat.", opts: ["powerful", "useless", "slow"], ans: 0, keyword: "effective" },
+      { q: "Many eco-conscious people are calling for greener diets.", opts: ["supporting and promoting", "ignoring", "opposing"], ans: 0, keyword: "call for" },
+      { q: "We can substitute animal products with vegetables.", opts: ["replace", "keep", "sell"], ans: 0, keyword: "substitute" }
+    ],
+    fill: [
+      { q: "The text talks about a common __________ about stopping global warming.", words: [], ans: "misconception" },
+      { q: "Bad weather forced the airport to __________ all flights.", words: [], ans: "ground" },
+      { q: "Plastic waste is a major __________ of ocean pollution.", words: [], ans: "offender" },
+      { q: "__________ contributes to about 2.5% of global carbon dioxide __________.", words: [], ans: "Aviation, emissions" },
+      { q: "Air travel is not the only __________ for the __________.", words: [], ans: "culprit, greenhouse effect" },
+      { q: "__________ is a greenhouse gas that is a __________ of raising __________.", words: [], ans: "Methane, by-product, livestock" },
+      { q: "Greenhouse gases __________ heat in the atmosphere.", words: [], ans: "trap" },
+      { q: "__________ people are calling for diets that __________ meat with plants.", words: [], ans: "Eco-conscious, substitute" }
+    ],
+    reading: {
+      passage: "Many people think stopping all flights will fix global warming. But this is a misconception. When you look at the maths, air travel is not the worst offender. Aviation only produces about 2.5% of global carbon dioxide emissions. The real problem is other gases like methane. Methane comes from raising livestock like cows and sheep. It is a by-product of farming. Methane is 21 times better than CO₂ at trapping heat. This means it has a bigger impact on the greenhouse effect. So, eco-conscious people say we need to do more than just fly less. They suggest greener diets, using vegetables instead of animal products. This way, we can reduce both carbon dioxide and methane.",
+      questions: [
+        { q: "What is the misconception in the text?", opts: ["Flights are the only cause of global warming.", "Methane is more harmful than CO₂.", "We should eat more vegetables."], ans: 0 },
+        { q: "How much of global CO₂ emissions come from aviation?", opts: ["21%", "2.5%", "5%"], ans: 1 },
+        { q: "Where does methane come from, according to the text?", opts: ["Air travel", "Raising livestock", "Car factories"], ans: 1 },
+        { q: "Why are eco-conscious people calling for greener diets?", opts: ["To reduce methane from livestock.", "To reduce air travel.", "To stop all farming."], ans: 0 }
+      ]
+    }
+  },
+  "1B080103": {
+    synonym: [
+      { q: "Buying local produce definitely shrinks your carbon footprint.", opts: ["certainly", "never", "sometimes"], ans: 0, keyword: "definitely" },
+      { q: "Locally grown produce isn't always the lower-carbon option.", opts: ["more eco-friendly", "more polluting", "more expensive"], ans: 0, keyword: "lower-carbon" },
+      { q: "Storing food for months uses a lot of energy.", opts: ["wastes", "consumes", "saves"], ans: 1, keyword: "uses" },
+      { q: "This process may exceed the emissions from transport.", opts: ["be higher than", "be lower than", "be equal to"], ans: 0, keyword: "exceed" },
+      { q: "We should buy fruits that are in season.", opts: ["out-of-season", "seasonal", "cheap"], ans: 1, keyword: "in season" }
+    ],
+    fill: [
+      { q: "The common __________ is that buying __________ produce always __________ your carbon footprint.", words: [], ans: "misconception, local, shrinks" },
+      { q: "Locally grown food isn't always the better __________.", words: [], ans: "option" },
+      { q: "Take __________ apples as an __________.", words: [], ans: "out-of-season, example" },
+      { q: "Apples are kept __________ for months, using energy from __________ fuels that __________ CO₂.", words: [], ans: "cold, fossil, emit" },
+      { q: "This can __________ the emissions from __________ apples from far away.", words: [], ans: "exceed, transporting" },
+      { q: "The __________ of the story is to buy fruits that are in __________.", words: [], ans: "moral, season" }
+    ],
+    reading: {
+      passage: "Many people believe the common misconception that buying local produce always shrinks your carbon footprint. But this isn't true. Locally grown food isn't always the lower-carbon option. Take out-of-season apples as an example. In some places, local apples are kept cold for months. This uses energy from fossil fuels and emits lots of CO₂. In fact, these emissions may exceed the emissions from transporting fresh apples from far away. The moral of this story is simple: buy local fruits that are in season. This way, you can enjoy fresh food without wasting energy on storage.",
+      questions: [
+        { q: "What is the misconception in the text?", opts: ["Local produce is always better for the environment.", "Transporting food is always bad.", "Out-of-season apples taste better."], ans: 0 },
+        { q: "Why do stored apples have high emissions?", opts: ["They are transported from far away.", "They use energy for cold storage.", "They are grown in polluted areas."], ans: 1 },
+        { q: "What is the main suggestion from the text?", opts: ["Never buy local produce.", "Buy local, in-season fruits.", "Always buy imported fruits."], ans: 1 }
+      ]
+    }
+  },
+  "1B080104": {
+    matching: [
+      { q: "exhaust pipe emissions", opts: ["尾气排放", "管道维修", "能源节约"], ans: 0 },
+      { q: "carbon-free", opts: ["高碳的", "零碳的、无碳排放的", "有碳的"], ans: 1 },
+      { q: "source rare materials", opts: ["浪费稀有材料", "获取稀有材料", "丢弃稀有材料"], ans: 1 },
+      { q: "energy intensive", opts: ["低耗能的", "高耗能的、能源密集型的", "可再生的"], ans: 1 },
+      { q: "manufacture", opts: ["制造、生产", "维修、修理", "丢弃、废弃"], ans: 0 },
+      { q: "generate electricity", opts: ["浪费电力", "发电", "储存电力"], ans: 1 },
+      { q: "power the car", opts: ["为汽车供电/提供动力", "修理汽车", "清洗汽车"], ans: 0 },
+      { q: "greenhouse gases", opts: ["温室气体", "清洁空气", "氧气"], ans: 0 },
+      { q: "least polluting", opts: ["污染最严重的", "污染最少的", "零污染的"], ans: 1 },
+      { q: "impactful", opts: ["无效果的", "有影响力的、效果显著的", "昂贵的"], ans: 1 },
+      { q: "living car-free", opts: ["有车生活", "无车生活", "买车生活"], ans: 1 }
+    ],
+    synonym: [
+      { q: "EVs seem clean and carbon-free.", opts: ["zero-emission", "high-carbon", "polluting"], ans: 0, keyword: "carbon-free" },
+      { q: "Sourcing materials for EV batteries is quite energy intensive.", opts: ["power-hungry", "energy-saving", "cheap"], ans: 0, keyword: "energy intensive" },
+      { q: "The car is manufactured in a factory.", opts: ["produced", "repaired", "used"], ans: 0, keyword: "manufacture" },
+      { q: "Wind turbines generate electricity for homes.", opts: ["produce", "waste", "save"], ans: 0, keyword: "generate" },
+      { q: "The impactful choice is living car-free.", opts: ["effective", "useless", "expensive"], ans: 0, keyword: "impactful" }
+    ],
+    fill: [
+      { q: "EVs __________ no exhaust pipe emissions, so they __________ clean.", words: [], ans: "run with, seem" },
+      { q: "__________ rare materials for batteries is __________.", words: [], ans: "Sourcing, energy intensive" },
+      { q: "Greenhouse gases are produced when the car is __________ and when electricity is __________.", words: [], ans: "manufactured, generated" },
+      { q: "The __________ and most __________ choice is __________.", words: [], ans: "least polluting, impactful, living car-free" }
+    ]
+  },
+  "1B080105": {
+    matching: [
+      { q: "back to square one", opts: ["更进一步", "回到原点、从头再来", "半途而废"], ans: 1 },
+      { q: "gap", opts: ["差距、鸿沟", "礼物", "计划"], ans: 0 },
+      { q: "sustainable lifestyle", opts: ["奢侈生活方式", "可持续生活方式", "忙碌生活方式"], ans: 1 },
+      { q: "reality", opts: ["梦想", "现实", "回忆"], ans: 1 },
+      { q: "responsible citizens", opts: ["不负责任的人", "普通游客", "有责任感的公民"], ans: 2 },
+      { q: "rethink", opts: ["重新思考、反思", "放弃思考", "模仿"], ans: 0 },
+      { q: "needs and wants", opts: ["需求与欲望", "食物和水", "学习和工作"], ans: 0 },
+      { q: "consume less", opts: ["多消费", "减少消费", "停止消费"], ans: 1 },
+      { q: "eco-impact", opts: ["生态影响", "经济收入", "生活习惯"], ans: 0 },
+      { q: "for real", opts: ["假装地", "仅仅听说", "真正地、实打实的"], ans: 2 }
+    ],
+    synonym: [
+      { q: "There is a gap between our idea and reality.", opts: ["difference", "agreement", "friendship"], ans: 0, keyword: "gap" },
+      { q: "We should live a sustainable lifestyle.", opts: ["eco-friendly", "expensive", "lazy"], ans: 0, keyword: "sustainable" },
+      { q: "He is a responsible student.", opts: ["careless", "reliable", "noisy"], ans: 1, keyword: "responsible" },
+      { q: "We need to rethink our daily habits.", opts: ["think again", "give up", "copy"], ans: 0, keyword: "rethink" },
+      { q: "We must reduce our eco-impact.", opts: ["influence on nature", "daily cost", "study pressure"], ans: 0, keyword: "eco-impact" }
+    ],
+    fill: [
+      { q: "After many wrong choices, we are __________.", words: [], ans: "back to square one" },
+      { q: "There is a big __________ between dream and __________.", words: [], ans: "gap, reality" },
+      { q: "We should build a __________ lifestyle.", words: [], ans: "sustainable" },
+      { q: "As __________ citizens, we must __________ our choices.", words: [], ans: "responsible, rethink" },
+      { q: "Tell your __________ from your __________.", words: [], ans: "needs, wants" },
+      { q: "Try to __________ less and cut down your __________.", words: [], ans: "consume, eco-impact" },
+      { q: "We need to change our life __________.", words: [], ans: "for real" }
+    ]
+  }
+};
+
+// ============================================================
+// APP STATE
+// ============================================================
+const state = {
+  view: 'home', // home | reading | vocab | vocabDetail | patterns | patternPractice | exercises
+  passageId: null,
+  vocabIndex: 0,
+  patternIndex: 0,
+  patternPracticeIndex: 0,
+  exercisePhase: null, // 'matching' | 'synonym' | 'fill' | 'reading'
+  exerciseIndex: 0,
+  readingQIndex: 0,
+  history: [],
+  feedback: {},
+  reviewList: loadReviewList(),
+  reviewMode: false
+};
+
+function loadReviewList() {
+  try {
+    const raw = localStorage.getItem('unit8-review-list');
+    return raw ? JSON.parse(raw) : [];
+  } catch { return []; }
+}
+
+function saveReviewList() {
+  localStorage.setItem('unit8-review-list', JSON.stringify(state.reviewList));
+}
+
+function isWordInReview(passageId, wordIndex) {
+  return state.reviewList.some(e => e.passageId === passageId && e.wordIndex === wordIndex);
+}
+
+function toggleReviewWord(passageId, wordIndex) {
+  const idx = state.reviewList.findIndex(e => e.passageId === passageId && e.wordIndex === wordIndex);
+  if (idx >= 0) {
+    state.reviewList.splice(idx, 1);
+  } else {
+    state.reviewList.push({ passageId, wordIndex });
+  }
+  saveReviewList();
+}
+
+function markAsKnown(passageId, wordIndex) {
+  state.reviewList = state.reviewList.filter(e => !(e.passageId === passageId && e.wordIndex === wordIndex));
+  saveReviewList();
+}
+
+function markAsUnknown(passageId, wordIndex) {
+  if (!isWordInReview(passageId, wordIndex)) {
+    state.reviewList.push({ passageId, wordIndex });
+    saveReviewList();
+  }
+}
+
+function saveFeedback(key, value) {
+  state.feedback[key] = value;
+}
+
+function getFeedback(key) {
+  return state.feedback[key] || null;
+}
+
+// ============================================================
+// NAVIGATION
+// ============================================================
+function navigate(view, params) {
+  if (state.view === view && view === 'home') {
+    state.history = [];
+    state.passageId = null;
+  } else if (params && params.pushHistory !== false) {
+    state.history.push({ view: state.view, passageId: state.passageId, vocabIndex: state.vocabIndex, patternIndex: state.patternIndex, patternPracticeIndex: state.patternPracticeIndex, exercisePhase: state.exercisePhase, exerciseIndex: state.exerciseIndex, readingQIndex: state.readingQIndex });
+  }
+  state.view = view;
+  if (params) {
+    if (params.passageId !== undefined) state.passageId = params.passageId;
+    if (params.vocabIndex !== undefined) state.vocabIndex = params.vocabIndex;
+    if (params.patternIndex !== undefined) state.patternIndex = params.patternIndex;
+    if (params.patternPracticeIndex !== undefined) state.patternPracticeIndex = params.patternPracticeIndex;
+    if (params.exercisePhase !== undefined) state.exercisePhase = params.exercisePhase;
+    if (params.exerciseIndex !== undefined) state.exerciseIndex = params.exerciseIndex;
+    if (params.readingQIndex !== undefined) state.readingQIndex = params.readingQIndex;
+    if (params.resetExercise !== undefined) { state.exercisePhase = params.resetExercise; state.exerciseIndex = 0; state.readingQIndex = 0; }
+  }
+  render();
+  window.scrollTo(0, 0);
+}
+
+function goBack() {
+  if (state.history.length === 0) {
+    navigate('home', { pushHistory: false });
+    return;
+  }
+  state.reviewMode = false;
+  const prev = state.history.pop();
+  state.view = prev.view;
+  state.passageId = prev.passageId;
+  state.vocabIndex = prev.vocabIndex || 0;
+  state.patternIndex = prev.patternIndex || 0;
+  state.patternPracticeIndex = prev.patternPracticeIndex || 0;
+  state.exercisePhase = prev.exercisePhase || null;
+  state.exerciseIndex = prev.exerciseIndex || 0;
+  state.readingQIndex = prev.readingQIndex || 0;
+  render();
+  window.scrollTo(0, 0);
+}
+
+// ============================================================
+// RENDER
+// ============================================================
+function render() {
+  const app = document.getElementById('app');
+  switch (state.view) {
+    case 'home': renderHome(app); break;
+    case 'reading': renderReading(app); break;
+    case 'vocab': renderVocab(app); break;
+    case 'patterns': renderPatterns(app); break;
+    case 'patternPractice': renderPatternPractice(app); break;
+    case 'exercises': renderExercises(app); break;
+    default: renderHome(app);
+  }
+}
+
+function getPassage(id) { return PASSAGES.find(p => p.id === id); }
+function getVocab(id) { return VOCABULARY[id] || []; }
+function getPatterns(id) { return PATTERNS[id] || []; }
+function getExercises(id) { return EXERCISES[id] || null; }
+
+// ============================================================
+// HEADER
+// ============================================================
+function renderHeader(app, title, showBack, backFn) {
+  const h = document.createElement('div');
+  h.className = 'header';
+  const left = document.createElement('div');
+  left.className = 'header-left';
+  if (showBack) {
+    const btn = document.createElement('button');
+    btn.className = 'btn-back';
+    btn.textContent = '←';
+    btn.addEventListener('click', backFn || goBack);
+    left.appendChild(btn);
+  }
+  const homeBtn = document.createElement('button');
+  homeBtn.className = 'btn-home';
+  homeBtn.textContent = '⌂';
+  homeBtn.addEventListener('click', () => navigate('home', { pushHistory: false }));
+  left.appendChild(homeBtn);
+  const titleEl = document.createElement('h1');
+  titleEl.textContent = title;
+  left.appendChild(titleEl);
+  h.appendChild(left);
+
+  const fb = document.createElement('div');
+  fb.className = 'feedback-bar';
+  const fbKey = state.view + '_' + (state.passageId || '');
+  const currentFb = getFeedback(fbKey);
+
+  const yesBtn = document.createElement('button');
+  yesBtn.className = 'btn-fb' + (currentFb === 'yes' ? ' active-yes' : '');
+  yesBtn.textContent = '✅';
+  yesBtn.addEventListener('click', () => {
+    const k = state.view + '_' + (state.passageId || '');
+    if (getFeedback(k) === 'yes') { saveFeedback(k, null); } else { saveFeedback(k, 'yes'); }
+    render();
+  });
+  fb.appendChild(yesBtn);
+
+  const noBtn = document.createElement('button');
+  noBtn.className = 'btn-fb' + (currentFb === 'no' ? ' active-no' : '');
+  noBtn.textContent = '❌';
+  noBtn.addEventListener('click', () => {
+    const k = state.view + '_' + (state.passageId || '');
+    if (getFeedback(k) === 'no') { saveFeedback(k, null); } else { saveFeedback(k, 'no'); }
+    render();
+  });
+  fb.appendChild(noBtn);
+  h.appendChild(fb);
+
+  app.appendChild(h);
+}
+
+function renderStepsNav(app, currentStep) {
+  const steps = ['原文阅读', '单词复习', '句型总结', '综合练习'];
+  const nav = document.createElement('div');
+  nav.className = 'steps-nav';
+  steps.forEach((s, i) => {
+    const dot = document.createElement('div');
+    dot.className = 'step-dot';
+    if (i === currentStep) dot.classList.add('active');
+    dot.textContent = s;
+    dot.addEventListener('click', () => {
+      switch (i) {
+        case 0: navigate('reading', { passageId: state.passageId, pushHistory: true }); break;
+        case 1: navigate('vocab', { passageId: state.passageId, vocabIndex: 0, pushHistory: true }); break;
+        case 2: navigate('patterns', { passageId: state.passageId, patternIndex: 0, pushHistory: true }); break;
+        case 3: navigate('exercises', { passageId: state.passageId, resetExercise: 'menu', pushHistory: true }); break;
+      }
+    });
+    nav.appendChild(dot);
+  });
+  app.appendChild(nav);
+}
+
+// ============================================================
+// HOME PAGE
+// ============================================================
+function renderHome(app) {
+  app.innerHTML = '';
+  renderHeader(app, 'Unit 8 课文复习', false);
+
+  // Review button
+  if (state.reviewList.length > 0) {
+    const reviewSection = document.createElement('div');
+    reviewSection.className = 'review-section';
+    const reviewBtn = document.createElement('button');
+    reviewBtn.className = 'btn-review';
+    reviewBtn.innerHTML = '📝 复习不会的单词<span class="review-badge">' + state.reviewList.length + '</span>';
+    reviewBtn.addEventListener('click', () => {
+      state.reviewMode = true;
+      navigate('vocab', { passageId: state.reviewList[0].passageId, vocabIndex: 0, pushHistory: true });
+    });
+    reviewSection.appendChild(reviewBtn);
+    app.appendChild(reviewSection);
+  }
+
+  const list = document.createElement('div');
+  list.className = 'passage-list';
+  PASSAGES.forEach(p => {
+    const item = document.createElement('div');
+    item.className = 'passage-item';
+    item.innerHTML = '<div class="pid">' + p.id + '</div><div class="preview">' + p.en.substring(0, 80) + '...</div>';
+    item.addEventListener('click', () => {
+      state.reviewMode = false;
+      navigate('reading', { passageId: p.id, pushHistory: true });
+    });
+    list.appendChild(item);
+  });
+  app.appendChild(list);
+}
+
+// ============================================================
+// READING PAGE
+// ============================================================
+function renderReading(app) {
+  app.innerHTML = '';
+  const passage = getPassage(state.passageId);
+  if (!passage) { renderHome(app); return; }
+
+  renderHeader(app, passage.id + ' 原文', true);
+  renderStepsNav(app, 0);
+
+  const card = document.createElement('div');
+  card.className = 'card reading-passage-card';
+
+  // Build vocab map for highlighting
+  const vocabList = getVocab(state.passageId);
+  const vocabMap = {};
+  vocabList.forEach(v => {
+    const key = v.word.toLowerCase();
+    if (!vocabMap[key] || v.word.length > vocabMap[key].word.length) {
+      vocabMap[key] = v;
+    }
+  });
+
+  // Highlight text
+  const textDiv = document.createElement('div');
+  textDiv.className = 'reading-text';
+  const sortedVocab = Object.values(vocabMap).sort((a, b) => b.word.length - a.word.length);
+
+  // Escape and highlight
+  let html = passage.en;
+  // First, protect existing HTML
+  html = html.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  // Replace vocabulary words
+  const replacements = [];
+  sortedVocab.forEach(v => {
+    const w = v.word;
+    // Escape special regex chars
+    const escaped = w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const regex = new RegExp('\\b(' + escaped + ')\\b', 'gi');
+    let match;
+    while ((match = regex.exec(html)) !== null) {
+      if (!match[0].match(/^[A-Z\s]+$/)) { // skip all-caps headings
+        replacements.push({ idx: match.index, len: match[0].length, word: match[0], original: w });
+      }
+    }
+  });
+  // Sort by index descending to replace from end
+  replacements.sort((a, b) => b.idx - a.idx);
+  // Deduplicate overlapping
+  const final = [];
+  let lastEnd = html.length;
+  replacements.forEach(r => {
+    if (r.idx + r.len <= lastEnd) {
+      final.push(r);
+      lastEnd = r.idx;
+    }
+  });
+  final.sort((a, b) => a.idx - b.idx);
+
+  let result = '';
+  let pos = 0;
+  final.forEach(r => {
+    result += html.substring(pos, r.idx);
+    result += '<span class="vocab-word" data-word="' + r.original.toLowerCase().replace(/"/g, '&quot;') + '">' + r.word + '</span>';
+    pos = r.idx + r.len;
+  });
+  result += html.substring(pos);
+  textDiv.innerHTML = result;
+
+  // Add click handlers
+  textDiv.querySelectorAll('.vocab-word').forEach(span => {
+    span.addEventListener('click', () => {
+      const w = span.getAttribute('data-word');
+      const vIdx = vocabList.findIndex(v => v.word.toLowerCase() === w);
+      if (vIdx >= 0) {
+        navigate('vocab', { passageId: state.passageId, vocabIndex: vIdx, pushHistory: true });
+      }
+    });
+  });
+
+  card.appendChild(textDiv);
+
+  // Translation - hidden by default, click to toggle
+  const transToggle = document.createElement('button');
+  transToggle.className = 'translation-toggle';
+  transToggle.textContent = '📖 显示翻译 ▼';
+  card.appendChild(transToggle);
+
+  const transDiv = document.createElement('div');
+  transDiv.className = 'reading-translation translation-content hidden';
+  transDiv.textContent = passage.cn;
+  card.appendChild(transDiv);
+
+  transToggle.addEventListener('click', () => {
+    const hidden = transDiv.classList.toggle('hidden');
+    transToggle.textContent = hidden ? '📖 显示翻译 ▼' : '📖 隐藏翻译 ▲';
+  });
+
+  app.appendChild(card);
+
+  // Next button
+  const navBtns = document.createElement('div');
+  navBtns.className = 'nav-btns';
+  const nextBtn = document.createElement('button');
+  nextBtn.className = 'btn-nav primary';
+  nextBtn.textContent = '进入单词复习 →';
+  nextBtn.addEventListener('click', () => navigate('vocab', { passageId: state.passageId, vocabIndex: 0, pushHistory: true }));
+  navBtns.appendChild(nextBtn);
+  app.appendChild(navBtns);
+}
+
+// ============================================================
+// VOCAB PAGE
+// ============================================================
+function getReviewFlatList() {
+  return state.reviewList.filter(e => {
+    const vlist = VOCABULARY[e.passageId];
+    return vlist && e.wordIndex < vlist.length;
+  });
+}
+
+function renderVocab(app) {
+  app.innerHTML = '';
+
+  // Build effective vocab list based on mode
+  var vocabList, effectivePassageId, effectiveWordIndex;
+  if (state.reviewMode) {
+    var flat = getReviewFlatList();
+    if (flat.length === 0) {
+      // All reviewed
+      renderHeader(app, '复习完成', true, () => { state.reviewMode = false; navigate('home', { pushHistory: false }); });
+      var completeDiv = document.createElement('div');
+      completeDiv.className = 'review-complete';
+      completeDiv.innerHTML = '<div class="icon">🎉</div><div style="font-size:1.2rem;font-weight:700;margin-bottom:8px;">全部复习完成！</div><div style="color:var(--text-secondary);">你已经掌握了所有标记的单词。</div>';
+      app.appendChild(completeDiv);
+      var backBtn = document.createElement('button');
+      backBtn.className = 'btn-nav primary';
+      backBtn.style.cssText = 'display:block;margin:20px auto;max-width:200px;';
+      backBtn.textContent = '返回首页';
+      backBtn.addEventListener('click', () => { state.reviewMode = false; navigate('home', { pushHistory: false }); });
+      app.appendChild(backBtn);
+      return;
+    }
+    var idx = Math.min(state.vocabIndex, flat.length - 1);
+    state.vocabIndex = idx;
+    var entry = flat[idx];
+    effectivePassageId = entry.passageId;
+    effectiveWordIndex = entry.wordIndex;
+    vocabList = flat.map(function(e) { return VOCABULARY[e.passageId][e.wordIndex]; });
+  } else {
+    vocabList = getVocab(state.passageId);
+    effectivePassageId = state.passageId;
+    effectiveWordIndex = state.vocabIndex;
+  }
+  if (vocabList.length === 0) { goBack(); return; }
+
+  var idx = state.reviewMode ? state.vocabIndex : effectiveWordIndex;
+  if (idx >= vocabList.length) { idx = 0; state.vocabIndex = 0; }
+  var v = vocabList[idx];
+
+  var title = state.reviewMode ? '📝 复习模式 (' + (idx + 1) + '/' + vocabList.length + ')' : '单词复习 (' + (idx + 1) + '/' + vocabList.length + ')';
+  renderHeader(app, title, true, () => {
+    if (state.reviewMode) { state.reviewMode = false; navigate('home', { pushHistory: false }); }
+    else goBack();
+  });
+  if (!state.reviewMode) renderStepsNav(app, 1);
+
+  // Progress
+  var progDiv = document.createElement('div');
+  progDiv.className = 'progress-bar';
+  var fill = document.createElement('div');
+  fill.className = 'progress-fill';
+  fill.style.width = ((idx + 1) / vocabList.length * 100) + '%';
+  progDiv.appendChild(fill);
+  app.appendChild(progDiv);
+
+  var progText = document.createElement('div');
+  progText.className = 'progress-text';
+  progText.textContent = (idx + 1) + ' / ' + vocabList.length;
+  app.appendChild(progText);
+
+  // Vocab card
+  var card = document.createElement('div');
+  card.className = 'card vocab-card';
+
+  // Mastery bar - "会" / "不会" buttons
+  var masteryBar = document.createElement('div');
+  masteryBar.className = 'mastery-bar';
+  var inReview = isWordInReview(effectivePassageId, effectiveWordIndex);
+
+  var knowBtn = document.createElement('button');
+  knowBtn.className = 'btn-mastery btn-know' + (inReview ? '' : ' active');
+  knowBtn.textContent = '✓ 会';
+  knowBtn.addEventListener('click', function() {
+    markAsKnown(effectivePassageId, effectiveWordIndex);
+    if (state.reviewMode) {
+      // In review mode, remove and go to next
+      var newFlat = getReviewFlatList();
+      if (newFlat.length === 0) { render(); return; }
+      var newIdx = Math.min(idx, newFlat.length - 1);
+      state.vocabIndex = newIdx;
+    }
+    render();
+  });
+  masteryBar.appendChild(knowBtn);
+
+  var dontKnowBtn = document.createElement('button');
+  dontKnowBtn.className = 'btn-mastery btn-dont-know' + (inReview ? ' active' : '');
+  dontKnowBtn.textContent = '✗ 不会';
+  dontKnowBtn.addEventListener('click', function() {
+    markAsUnknown(effectivePassageId, effectiveWordIndex);
+    render();
+  });
+  masteryBar.appendChild(dontKnowBtn);
+  card.appendChild(masteryBar);
+
+  var wordEl = document.createElement('div');
+  wordEl.className = 'vocab-word-lg';
+  wordEl.textContent = v.word;
+  card.appendChild(wordEl);
+
+  var phoneticEl = document.createElement('div');
+  phoneticEl.className = 'vocab-phonetic';
+  phoneticEl.textContent = v.phonetic || '';
+  card.appendChild(phoneticEl);
+
+  // Action buttons
+  var actions = document.createElement('div');
+  actions.className = 'vocab-actions';
+
+  var pronounceBtn = document.createElement('button');
+  pronounceBtn.className = 'btn-vocab';
+  pronounceBtn.textContent = '🔊 发音';
+  pronounceBtn.addEventListener('click', function() {
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(v.word);
+      u.lang = 'en-US';
+      u.rate = 0.9;
+      window.speechSynthesis.speak(u);
+    }
+  });
+  actions.appendChild(pronounceBtn);
+
+  var meaningBtn = document.createElement('button');
+  meaningBtn.className = 'btn-vocab';
+  meaningBtn.textContent = '📖 意思';
+  var meaningDiv = document.createElement('div');
+  meaningDiv.className = 'vocab-reveal';
+  meaningDiv.innerHTML = '<div class="label">词性 / 中文释义</div>' + v.pos + ' ' + v.chinese;
+  meaningBtn.addEventListener('click', function() {
+    meaningDiv.classList.toggle('show');
+    meaningBtn.classList.toggle('revealed');
+  });
+  actions.appendChild(meaningBtn);
+
+  var applyBtn = document.createElement('button');
+  applyBtn.className = 'btn-vocab';
+  applyBtn.textContent = '✏️ 应用';
+  var applyDiv = document.createElement('div');
+  applyDiv.className = 'practice-area';
+  if (v.example) {
+    applyDiv.innerHTML = '<div style="font-weight:600;margin-bottom:8px;">请根据提示造句（使用"' + v.word + '"）：</div><div style="color:var(--text-secondary);margin-bottom:8px;font-size:0.9rem;">' + (v.exampleCn || v.chinese) + '</div><input class="practice-input" type="text" placeholder="请输入英文句子..."><button class="btn-submit">确认</button><div class="answer-reveal"><div style="font-weight:600;color:var(--text-secondary);margin-bottom:4px;">参考答案：</div><div class="correct-answer">' + v.example.replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</div></div>';
+  } else {
+    applyDiv.innerHTML = '<div style="color:var(--text-secondary);">（该词无应用练习）</div>';
+  }
+  applyBtn.addEventListener('click', function() {
+    applyDiv.classList.toggle('show');
+    applyBtn.classList.toggle('revealed');
+  });
+  actions.appendChild(applyBtn);
+
+  card.appendChild(actions);
+  card.appendChild(meaningDiv);
+  card.appendChild(applyDiv);
+  app.appendChild(card);
+
+  // Apply button functionality
+  if (v.example) {
+    var input = card.querySelector('.practice-input');
+    var submitBtn = card.querySelector('.btn-submit');
+    var answerReveal = card.querySelector('.answer-reveal');
+    if (input && submitBtn) {
+      submitBtn.addEventListener('click', function() {
+        var userAnswer = input.value.trim();
+        if (!userAnswer) return;
+        answerReveal.classList.add('show');
+        var normalizedUser = userAnswer.toLowerCase().replace(/[^a-z0-9\s]/g, '');
+        var normalizedCorrect = v.example.toLowerCase().replace(/[^a-z0-9\s]/g, '');
+        if (normalizedUser === normalizedCorrect) {
+          input.classList.add('correct');
+          input.classList.remove('wrong');
+        } else {
+          input.classList.add('wrong');
+          input.classList.remove('correct');
+        }
+      });
+    }
+  }
+
+  // Navigation
+  var navBtns = document.createElement('div');
+  navBtns.className = 'nav-btns';
+
+  if (idx > 0) {
+    var prevBtn = document.createElement('button');
+    prevBtn.className = 'btn-nav secondary';
+    prevBtn.textContent = '← 上一个单词';
+    prevBtn.addEventListener('click', function() {
+      if (state.reviewMode) {
+        state.vocabIndex = idx - 1;
+        render();
+      } else {
+        navigate('vocab', { passageId: state.passageId, vocabIndex: idx - 1, pushHistory: true });
+      }
+    });
+    navBtns.appendChild(prevBtn);
+  } else {
+    var backBtn2 = document.createElement('button');
+    backBtn2.className = 'btn-nav secondary';
+    if (state.reviewMode) {
+      backBtn2.textContent = '← 返回首页';
+      backBtn2.addEventListener('click', function() { state.reviewMode = false; navigate('home', { pushHistory: false }); });
+    } else {
+      backBtn2.textContent = '← 返回原文';
+      backBtn2.addEventListener('click', goBack);
+    }
+    navBtns.appendChild(backBtn2);
+  }
+
+  if (idx < vocabList.length - 1) {
+    var nextBtn = document.createElement('button');
+    nextBtn.className = 'btn-nav primary';
+    nextBtn.textContent = '下一个单词 →';
+    nextBtn.addEventListener('click', function() {
+      if (state.reviewMode) {
+        state.vocabIndex = idx + 1;
+        render();
+      } else {
+        navigate('vocab', { passageId: state.passageId, vocabIndex: idx + 1, pushHistory: true });
+      }
+    });
+    navBtns.appendChild(nextBtn);
+  } else {
+    var nextBtn2 = document.createElement('button');
+    nextBtn2.className = 'btn-nav primary';
+    if (state.reviewMode) {
+      nextBtn2.textContent = '返回首页 →';
+      nextBtn2.addEventListener('click', function() { state.reviewMode = false; navigate('home', { pushHistory: false }); });
+    } else {
+      nextBtn2.textContent = '进入句型总结 →';
+      nextBtn2.addEventListener('click', function() { navigate('patterns', { passageId: state.passageId, patternIndex: 0, pushHistory: true }); });
+    }
+    navBtns.appendChild(nextBtn2);
+  }
+
+  app.appendChild(navBtns);
+}
+
+// ============================================================
+// PATTERNS PAGE
+// ============================================================
+function renderPatterns(app) {
+  app.innerHTML = '';
+  const patternList = getPatterns(state.passageId);
+  if (patternList.length === 0) { goBack(); return; }
+
+  const idx = state.patternIndex;
+
+  renderHeader(app, '句型总结 (' + (idx + 1) + '/' + patternList.length + ')', true);
+  renderStepsNav(app, 2);
+
+  const progDiv = document.createElement('div');
+  progDiv.className = 'progress-bar';
+  const fill = document.createElement('div');
+  fill.className = 'progress-fill';
+  fill.style.width = ((idx + 1) / patternList.length * 100) + '%';
+  progDiv.appendChild(fill);
+  app.appendChild(progDiv);
+
+  const p = patternList[idx];
+
+  const card = document.createElement('div');
+  card.className = 'card pattern-card';
+
+  // Pattern sentence
+  const sentDiv = document.createElement('div');
+  sentDiv.className = 'pattern-sentence';
+  sentDiv.textContent = p.sentence;
+  card.appendChild(sentDiv);
+
+  // Explanation
+  const explDiv = document.createElement('div');
+  explDiv.className = 'pattern-explanation';
+  explDiv.textContent = p.explanation;
+  card.appendChild(explDiv);
+
+  app.appendChild(card);
+
+  // Practice list
+  const practicesTitle = document.createElement('div');
+  practicesTitle.style.cssText = 'font-weight:700;margin-top:12px;margin-bottom:4px;';
+  practicesTitle.textContent = '翻译练习（共' + p.practices.length + '题）：';
+  app.appendChild(practicesTitle);
+
+  p.practices.forEach((pr, i) => {
+    const practiceCard = document.createElement('div');
+    practiceCard.className = 'card pattern-practice-item';
+    practiceCard.style.cssText = 'cursor:pointer;';
+    practiceCard.innerHTML = '<div style="font-size:0.8rem;color:var(--text-secondary);">练习 ' + (i + 1) + '</div><div class="practice-cn">' + pr.cn + '</div>';
+    practiceCard.addEventListener('click', () => {
+      navigate('patternPractice', { passageId: state.passageId, patternIndex: idx, patternPracticeIndex: i, pushHistory: true });
+    });
+    app.appendChild(practiceCard);
+  });
+
+  // Navigation
+  const navBtns = document.createElement('div');
+  navBtns.className = 'nav-btns';
+
+  if (idx > 0) {
+    const prevBtn = document.createElement('button');
+    prevBtn.className = 'btn-nav secondary';
+    prevBtn.textContent = '← 上一个句型';
+    prevBtn.addEventListener('click', () => navigate('patterns', { passageId: state.passageId, patternIndex: idx - 1, pushHistory: true }));
+    navBtns.appendChild(prevBtn);
+  } else {
+    const backBtn = document.createElement('button');
+    backBtn.className = 'btn-nav secondary';
+    backBtn.textContent = '← 返回单词复习';
+    backBtn.addEventListener('click', goBack);
+    navBtns.appendChild(backBtn);
+  }
+
+  if (idx < patternList.length - 1) {
+    const nextBtn = document.createElement('button');
+    nextBtn.className = 'btn-nav primary';
+    nextBtn.textContent = '下一个句型 →';
+    nextBtn.addEventListener('click', () => navigate('patterns', { passageId: state.passageId, patternIndex: idx + 1, pushHistory: true }));
+    navBtns.appendChild(nextBtn);
+  } else {
+    const nextBtn = document.createElement('button');
+    nextBtn.className = 'btn-nav primary';
+    nextBtn.textContent = '进入综合练习 →';
+    nextBtn.addEventListener('click', () => navigate('exercises', { passageId: state.passageId, resetExercise: 'menu', pushHistory: true }));
+    navBtns.appendChild(nextBtn);
+  }
+
+  app.appendChild(navBtns);
+}
+
+// ============================================================
+// PATTERN PRACTICE PAGE
+// ============================================================
+function renderPatternPractice(app) {
+  app.innerHTML = '';
+  const patternList = getPatterns(state.passageId);
+  const p = patternList[state.patternIndex];
+  const pr = p.practices[state.patternPracticeIndex];
+
+  renderHeader(app, '句型翻译练习', true, () => navigate('patterns', { passageId: state.passageId, patternIndex: state.patternIndex, pushHistory: false }));
+  renderStepsNav(app, 2);
+
+  const totalPractices = p.practices.length;
+  const progDiv = document.createElement('div');
+  progDiv.className = 'progress-bar';
+  const fill = document.createElement('div');
+  fill.className = 'progress-fill';
+  fill.style.width = ((state.patternPracticeIndex + 1) / totalPractices * 100) + '%';
+  progDiv.appendChild(fill);
+  app.appendChild(progDiv);
+
+  const card = document.createElement('div');
+  card.className = 'card';
+
+  const titleDiv = document.createElement('div');
+  titleDiv.style.cssText = 'font-weight:700;margin-bottom:12px;font-size:1.05rem;';
+  titleDiv.textContent = '请将以下中文翻译成英文：';
+  card.appendChild(titleDiv);
+
+  const cnDiv = document.createElement('div');
+  cnDiv.style.cssText = 'font-weight:600;padding:16px;background:#f9f9f9;border-radius:8px;margin-bottom:12px;font-size:1rem;line-height:1.7;';
+  cnDiv.textContent = pr.cn;
+  card.appendChild(cnDiv);
+
+  const input = document.createElement('input');
+  input.className = 'practice-input';
+  input.setAttribute('type', 'text');
+  input.setAttribute('placeholder', '请输入英文翻译...');
+  card.appendChild(input);
+
+  const submitBtn = document.createElement('button');
+  submitBtn.className = 'btn-submit';
+  submitBtn.textContent = '确认提交';
+  card.appendChild(submitBtn);
+
+  const answerDiv = document.createElement('div');
+  answerDiv.className = 'answer-reveal';
+  answerDiv.innerHTML = '<div style="font-weight:600;color:var(--text-secondary);margin-bottom:4px;">参考答案：</div><div class="correct-answer">' + pr.en.replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</div>';
+  card.appendChild(answerDiv);
+
+  app.appendChild(card);
+
+  // Submit handler
+  submitBtn.addEventListener('click', () => {
+    const userAnswer = input.value.trim();
+    if (!userAnswer) return;
+    answerDiv.classList.add('show');
+    const normalizedUser = userAnswer.toLowerCase().replace(/[^a-z0-9\s]/g, '');
+    const normalizedCorrect = pr.en.toLowerCase().replace(/[^a-z0-9\s]/g, '');
+    if (normalizedUser === normalizedCorrect) {
+      input.classList.add('correct');
+      input.classList.remove('wrong');
+    } else {
+      input.classList.add('wrong');
+      input.classList.remove('correct');
+    }
+  });
+
+  // Navigation
+  const navBtns = document.createElement('div');
+  navBtns.className = 'nav-btns';
+
+  if (state.patternPracticeIndex > 0) {
+    const prevBtn = document.createElement('button');
+    prevBtn.className = 'btn-nav secondary';
+    prevBtn.textContent = '← 上一题';
+    prevBtn.addEventListener('click', () => navigate('patternPractice', { passageId: state.passageId, patternIndex: state.patternIndex, patternPracticeIndex: state.patternPracticeIndex - 1, pushHistory: true }));
+    navBtns.appendChild(prevBtn);
+  } else {
+    const backBtn = document.createElement('button');
+    backBtn.className = 'btn-nav secondary';
+    backBtn.textContent = '← 返回句型列表';
+    backBtn.addEventListener('click', goBack);
+    navBtns.appendChild(backBtn);
+  }
+
+  if (state.patternPracticeIndex < totalPractices - 1) {
+    const nextBtn = document.createElement('button');
+    nextBtn.className = 'btn-nav primary';
+    nextBtn.textContent = '下一题 →';
+    nextBtn.addEventListener('click', () => navigate('patternPractice', { passageId: state.passageId, patternIndex: state.patternIndex, patternPracticeIndex: state.patternPracticeIndex + 1, pushHistory: true }));
+    navBtns.appendChild(nextBtn);
+  } else {
+    const nextBtn = document.createElement('button');
+    nextBtn.className = 'btn-nav primary';
+    nextBtn.textContent = '返回句型列表 →';
+    nextBtn.addEventListener('click', () => navigate('patterns', { passageId: state.passageId, patternIndex: state.patternIndex, pushHistory: false }));
+    navBtns.appendChild(nextBtn);
+  }
+
+  app.appendChild(navBtns);
+}
+
+// ============================================================
+// EXERCISES PAGE
+// ============================================================
+function renderExercises(app) {
+  app.innerHTML = '';
+  const exData = getExercises(state.passageId);
+  if (!exData) { goBack(); return; }
+
+  // Menu phase
+  if (state.exercisePhase === 'menu' || state.exercisePhase === null) {
+    renderHeader(app, '综合练习', true);
+    renderStepsNav(app, 3);
+
+    const types = [];
+    if (exData.matching) types.push({ id: 'matching', label: '词义匹配题', count: exData.matching.length });
+    if (exData.synonym) types.push({ id: 'synonym', label: '近义词替换', count: exData.synonym.length });
+    if (exData.fill) types.push({ id: 'fill', label: '适当形式填空', count: exData.fill.length });
+    if (exData.reading) types.push({ id: 'reading', label: '阅读理解', count: exData.reading.questions.length });
+
+    types.forEach(t => {
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.style.cssText = 'cursor:pointer;';
+      card.innerHTML = '<div style="font-weight:700;">' + t.label + '</div><div style="font-size:0.85rem;color:var(--text-secondary);">共' + t.count + '题</div>';
+      card.addEventListener('click', () => {
+        navigate('exercises', { passageId: state.passageId, exercisePhase: t.id, exerciseIndex: 0, readingQIndex: 0, pushHistory: true });
+      });
+      app.appendChild(card);
+    });
+
+    const backBtn = document.createElement('button');
+    backBtn.className = 'btn-nav secondary';
+    backBtn.style.cssText = 'margin-top:16px;width:100%;';
+    backBtn.textContent = '← 返回句型总结';
+    backBtn.addEventListener('click', goBack);
+    app.appendChild(backBtn);
+    return;
+  }
+
+  // Exercise item
+  renderExerciseItem(app, exData);
+}
+
+function renderExerciseItem(app, exData) {
+  const phase = state.exercisePhase;
+  const isReading = phase === 'reading';
+  const idx = isReading ? state.readingQIndex : state.exerciseIndex;
+
+  let items, total;
+  if (isReading) {
+    items = exData.reading.questions;
+    total = items.length;
+  } else {
+    items = exData[phase];
+    total = items.length;
+  }
+
+  if (idx >= total) {
+    navigate('exercises', { passageId: state.passageId, exercisePhase: 'menu', exerciseIndex: 0, pushHistory: false });
+    return;
+  }
+
+  const phaseLabels = { matching: '词义匹配题', synonym: '近义词替换', fill: '适当形式填空', reading: '阅读理解' };
+
+  renderHeader(app, phaseLabels[phase] + ' (' + (idx + 1) + '/' + total + ')', true);
+  renderStepsNav(app, 3);
+
+  const progDiv = document.createElement('div');
+  progDiv.className = 'progress-bar';
+  const fill = document.createElement('div');
+  fill.className = 'progress-fill';
+  fill.style.width = ((idx + 1) / total * 100) + '%';
+  progDiv.appendChild(fill);
+  app.appendChild(progDiv);
+
+  const card = document.createElement('div');
+  card.className = 'card';
+
+  if (isReading) {
+    const passageDiv = document.createElement('div');
+    passageDiv.style.cssText = 'background:#f9f9f9;padding:16px;border-radius:8px;margin-bottom:16px;font-size:0.95rem;line-height:1.8;white-space:pre-wrap;';
+    passageDiv.textContent = exData.reading.passage;
+    card.appendChild(passageDiv);
+  }
+
+  if (isReading) {
+    const item = exData.reading.questions[state.readingQIndex];
+    const badge = document.createElement('div');
+    badge.className = 'exercise-type-badge';
+    badge.textContent = '阅读理解';
+    card.appendChild(badge);
+    const qDiv = document.createElement('div');
+    qDiv.className = 'exercise-question';
+    qDiv.textContent = item.q;
+    card.appendChild(qDiv);
+    renderMultipleChoice(card, item, () => state.readingQIndex);
+  } else if (phase === 'matching') {
+    const item = items[idx];
+    const badge = document.createElement('div');
+    badge.className = 'exercise-type-badge';
+    badge.textContent = '词义匹配';
+    card.appendChild(badge);
+    const qDiv = document.createElement('div');
+    qDiv.className = 'exercise-question';
+    qDiv.innerHTML = '<span style="font-weight:700;color:var(--accent);">' + item.q + '</span> 的意思是？';
+    card.appendChild(qDiv);
+    renderMultipleChoice(card, item, () => state.exerciseIndex);
+  } else if (phase === 'synonym') {
+    const item = items[idx];
+    const badge = document.createElement('div');
+    badge.className = 'exercise-type-badge';
+    badge.textContent = '近义词替换 — ' + (item.keyword || '');
+    card.appendChild(badge);
+    const qDiv = document.createElement('div');
+    qDiv.className = 'exercise-question';
+    qDiv.textContent = item.q;
+    card.appendChild(qDiv);
+    renderMultipleChoice(card, item, () => state.exerciseIndex);
+  } else if (phase === 'fill') {
+    const item = items[idx];
+    const badge = document.createElement('div');
+    badge.className = 'exercise-type-badge';
+    badge.textContent = '适当形式填空';
+    card.appendChild(badge);
+    const qDiv = document.createElement('div');
+    qDiv.className = 'exercise-question';
+    qDiv.textContent = item.q;
+    card.appendChild(qDiv);
+    if (item.words && item.words.length > 0) {
+      const wordHints = document.createElement('div');
+      wordHints.style.cssText = 'font-size:0.8rem;color:var(--text-secondary);margin-bottom:8px;';
+      wordHints.textContent = '可选词：' + item.words.join(' / ');
+      card.appendChild(wordHints);
+    }
+    renderFillBlank(card, item);
+  }
+
+  app.appendChild(card);
+
+  // Navigation
+  const navBtns = document.createElement('div');
+  navBtns.className = 'nav-btns';
+
+  const currentIdx = phase === 'reading' ? state.readingQIndex : state.exerciseIndex;
+
+  if (currentIdx > 0) {
+    const prevBtn = document.createElement('button');
+    prevBtn.className = 'btn-nav secondary';
+    prevBtn.textContent = '← 上一题';
+    prevBtn.addEventListener('click', () => {
+      if (phase === 'reading') {
+        navigate('exercises', { passageId: state.passageId, exercisePhase: phase, readingQIndex: state.readingQIndex - 1, pushHistory: true });
+      } else {
+        navigate('exercises', { passageId: state.passageId, exercisePhase: phase, exerciseIndex: state.exerciseIndex - 1, pushHistory: true });
+      }
+    });
+    navBtns.appendChild(prevBtn);
+  } else {
+    const backBtn = document.createElement('button');
+    backBtn.className = 'btn-nav secondary';
+    backBtn.textContent = '← 返回练习列表';
+    backBtn.addEventListener('click', () => navigate('exercises', { passageId: state.passageId, exercisePhase: 'menu', pushHistory: false }));
+    navBtns.appendChild(backBtn);
+  }
+
+  if (currentIdx < total - 1) {
+    const nextBtn = document.createElement('button');
+    nextBtn.className = 'btn-nav primary';
+    nextBtn.textContent = '下一题 →';
+    nextBtn.addEventListener('click', () => {
+      if (phase === 'reading') {
+        navigate('exercises', { passageId: state.passageId, exercisePhase: phase, readingQIndex: state.readingQIndex + 1, pushHistory: true });
+      } else {
+        navigate('exercises', { passageId: state.passageId, exercisePhase: phase, exerciseIndex: state.exerciseIndex + 1, pushHistory: true });
+      }
+    });
+    navBtns.appendChild(nextBtn);
+  } else {
+    const nextBtn = document.createElement('button');
+    nextBtn.className = 'btn-nav primary';
+    nextBtn.textContent = '返回练习列表 →';
+    nextBtn.addEventListener('click', () => navigate('exercises', { passageId: state.passageId, exercisePhase: 'menu', pushHistory: false }));
+    navBtns.appendChild(nextBtn);
+  }
+
+  app.appendChild(navBtns);
+}
+
+function renderMultipleChoice(card, item, getIndexFn) {
+  const optsDiv = document.createElement('div');
+  optsDiv.className = 'exercise-options';
+  const labels = ['A', 'B', 'C', 'D'];
+  item.opts.forEach((opt, oi) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.textContent = labels[oi] + '. ' + opt;
+    btn.addEventListener('click', () => {
+      if (btn.disabled) return;
+      // Select
+      optsDiv.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      // Reveal answer
+      const isCorrect = oi === item.ans;
+      btn.classList.add(isCorrect ? 'correct' : 'wrong');
+      // Highlight correct answer
+      optsDiv.querySelectorAll('.option-btn').forEach((b, bi) => {
+        b.disabled = true;
+        if (bi === item.ans) b.classList.add('correct');
+      });
+    });
+    optsDiv.appendChild(btn);
+  });
+  card.appendChild(optsDiv);
+}
+
+function renderFillBlank(card, item) {
+  const input = document.createElement('input');
+  input.className = 'fill-input';
+  input.setAttribute('type', 'text');
+  input.setAttribute('placeholder', '请输入答案（多个答案用逗号分隔）...');
+  card.appendChild(input);
+
+  const submitBtn = document.createElement('button');
+  submitBtn.className = 'btn-submit';
+  submitBtn.textContent = '确认';
+  card.appendChild(submitBtn);
+
+  const resultDiv = document.createElement('div');
+  resultDiv.className = 'fill-result';
+  card.appendChild(resultDiv);
+
+  submitBtn.addEventListener('click', () => {
+    const userAnswer = input.value.trim();
+    if (!userAnswer) return;
+    resultDiv.classList.add('show');
+    const correctAns = item.ans;
+    // Compare
+    const normalizedUser = userAnswer.toLowerCase().replace(/\s+/g, '');
+    const normalizedCorrect = correctAns.toLowerCase().replace(/\s+/g, '');
+    if (normalizedUser === normalizedCorrect) {
+      input.classList.add('correct');
+      input.classList.remove('wrong');
+      resultDiv.innerHTML = '<span style="color:var(--success);font-weight:600;">✅ 正确！</span>';
+    } else {
+      input.classList.add('wrong');
+      input.classList.remove('correct');
+      resultDiv.innerHTML = '<span style="color:var(--danger);">❌ 你的答案：' + userAnswer + '</span><br><span style="color:var(--success);font-weight:600;">正确答案：' + correctAns + '</span>';
+    }
+  });
+}
+
+// ============================================================
+// INITIAL RENDER
+// ============================================================
+render();
+</script>
+
+</body>
+</html>
